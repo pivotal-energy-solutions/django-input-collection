@@ -57,6 +57,7 @@ class CollectionRequestBuilder:
         "integer": "integer",
         "float": "float",
         "date": "date",
+        "datetime": "datetime",
         "cascading-select": "cascading-select",
         "evidence": "evidence",
     }

@@ -131,6 +131,23 @@ new_collection_request = builder.build(schema)
 }
 ```
 
+### Date and datetime answers
+
+Use `"type": "date"` for a calendar date or `"type": "datetime"` for a date and time.
+Both accept the schema's `min_date` and `max_date` constraints as calendar dates.
+To clean answers with Django's date and datetime form fields, register the methods on your collector.
+
+```python
+from django_input_collection.collection import Collector, DateMethod, DateTimeMethod
+
+
+class VisitCollector(Collector):
+    type_methods = {"date": DateMethod, "datetime": DateTimeMethod}
+```
+
+`DateMethod` returns a Python `date`. `DateTimeMethod` preserves an explicit UTC offset
+and interprets a naive datetime in the current time zone when `USE_TZ` is enabled.
+
 ## REST API Integration
 
 Use the provided mixins to add checklist endpoints to your ViewSets:
