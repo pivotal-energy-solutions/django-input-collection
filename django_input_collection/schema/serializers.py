@@ -111,7 +111,7 @@ class TypeConstraintsSerializer(serializers.Serializer):
     Used differently based on question type:
     - integer/float: min, max
     - open: max_length
-    - date: min_date, max_date (ISO format strings)
+    - date/datetime: min_date, max_date (ISO format strings)
     - evidence: accept (photo, video, document)
     """
 
@@ -362,6 +362,7 @@ class QuestionSerializer(serializers.Serializer):
         "integer",
         "float",
         "date",
+        "datetime",
         "cascading-select",
         "evidence",
     ]
@@ -494,12 +495,12 @@ class QuestionSerializer(serializers.Serializer):
                         "constraints": f"Invalid constraints for open type: {invalid}. Use max_length."
                     }
                 )
-        elif question_type == "date":
+        elif question_type in ("date", "datetime"):
             invalid = provided - date_constraints
             if invalid:
                 raise serializers.ValidationError(
                     {
-                        "constraints": f"Invalid constraints for date type: {invalid}. Use min_date/max_date."
+                        "constraints": f"Invalid constraints for {question_type} type: {invalid}. Use min_date/max_date."
                     }
                 )
         elif question_type == EVIDENCE_TYPE:
